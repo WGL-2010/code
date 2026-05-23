@@ -10,12 +10,15 @@ client=OpenAI(api_key = f"密钥{mm}",
 
 #发送及获取回复
 def chat(ask):
-    response = client.chat.completions.create(
-        model="deepseek-chat",#模型
-        messages=[{"role":"user","content":ask}],
-        stream=False
-    )
-    return response.choices[0].message.content
+    try:
+        response = client.chat.completions.create(
+            model="deepseek-chat",#模型
+            messages=[{"role":"user","content":ask}],
+            stream=False
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        return f"网络或API错误:{e}"
 
 #主程序
 while True:
