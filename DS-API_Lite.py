@@ -9,13 +9,13 @@ client=OpenAI(api_key = f"密钥{mm}",
     base_url = "https://api.deepseek.com")#地址
 
 #发送及获取回复
-def xx(ask):
-    zhu = client.chat.completions.create(
+def chat(ask):
+    response = client.chat.completions.create(
         model="deepseek-chat",#模型
         messages=[{"role":"user","content":ask}],
         stream=False
     )
-    return zhu.choices[0].message.content
+    return response.choices[0].message.content
 
 #主程序
 while True:
@@ -23,4 +23,4 @@ while True:
     if ask=="0"or ask=="退出":
         break
     print("AI:",end="")#提示用户程序在运行
-    print(xx())
+    print(chat(ask))
